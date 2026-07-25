@@ -1,0 +1,664 @@
+:root {
+    --bg: #F6F8FC;
+    --surface: #FFFFFF;
+    --surface-soft: #F1F5F9;
+    --surface-hover: #EAF0F7;
+
+    --primary: #4F46E5;
+    --primary-hover: #4338CA;
+    --primary-soft: #EEF2FF;
+
+    --accent: #0891B2;
+
+    --text: #111827;
+    --text-secondary: #5F6F86;
+    --text-muted: #7C8BA1;
+
+    --border: #DCE4EE;
+    --border-strong: #CBD5E1;
+
+    --success: #16A34A;
+    --success-soft: #F0FDF4;
+
+    --user-bg: #EEF2FF;
+    --user-text: #1E293B;
+
+    --assistant-bg: #FFFFFF;
+    --assistant-text: #111827;
+
+    --input-bg: #FFFFFF;
+    --input-text: #111827;
+    --input-placeholder: #64748B;
+
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+
+    --shadow-sm:
+        0 2px 8px rgba(15, 23, 42, 0.05);
+
+    --shadow-md:
+        0 12px 35px rgba(15, 23, 42, 0.08);
+}
+
+
+/* ==========================================================
+   APP
+========================================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body,
+[data-testid="stAppViewContainer"],
+.stApp {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+}
+
+div.block-container {
+    max-width: 1200px;
+
+    padding-top: 2.4rem !important;
+    padding-bottom: 7rem !important;
+}
+
+
+/* ==========================================================
+   STREAMLIT TOP HEADER
+========================================================== */
+
+[data-testid="stHeader"] {
+    background: rgba(246, 248, 252, 0.92) !important;
+}
+
+
+/* ==========================================================
+   KNOWFLOW HEADER
+========================================================== */
+
+.knowflow-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1.5rem;
+
+    width: 100%;
+
+    padding: 1rem 0 1.35rem;
+
+    margin: 0 0 1.5rem;
+
+    border-bottom: 1px solid var(--border);
+
+    animation: knowflowSlideDown 0.45s ease;
+}
+
+.knowflow-brand {
+    min-width: 0;
+}
+
+.knowflow-title {
+    color: var(--text) !important;
+
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+
+    font-weight: 800;
+
+    line-height: 1.15;
+
+    letter-spacing: -0.045em;
+}
+
+.knowflow-subtitle {
+    margin-top: 0.4rem;
+
+    color: var(--text-secondary) !important;
+
+    font-size: 0.98rem;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   STATUS
+========================================================== */
+
+.knowflow-status-pill {
+    display: inline-flex;
+
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 0.5rem;
+
+    padding: 0.55rem 0.85rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: 999px;
+
+    background: var(--surface);
+
+    color: var(--text-secondary) !important;
+
+    font-size: 0.84rem;
+
+    font-weight: 700;
+
+    box-shadow: var(--shadow-sm);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+}
+
+.knowflow-status-pill.ready {
+    background: var(--success-soft);
+
+    border-color: #BBF7D0;
+
+    color: var(--success) !important;
+}
+
+.knowflow-status-pill.ready .status-dot {
+    background: var(--success);
+
+    box-shadow:
+        0 0 0 4px rgba(22, 163, 74, 0.10);
+
+    animation: knowflowPulse 2s ease-in-out infinite;
+}
+
+.knowflow-status-pill.waiting .status-dot {
+    background: #94A3B8;
+}
+
+
+/* ==========================================================
+   SIDEBAR
+========================================================== */
+
+[data-testid="stSidebar"] {
+    background: var(--surface) !important;
+
+    border-right: 1px solid var(--border);
+}
+
+[data-testid="stSidebar"] * {
+    color: var(--text);
+}
+
+.knowflow-sidebar-brand {
+    padding: 0.4rem 0 1.1rem;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.knowflow-brand-title {
+    color: var(--text) !important;
+
+    font-size: 1.2rem;
+
+    font-weight: 800;
+
+    letter-spacing: -0.03em;
+}
+
+.knowflow-brand-subtitle {
+    margin-top: 0.25rem;
+
+    color: var(--text-secondary) !important;
+
+    font-size: 0.87rem;
+}
+
+.knowflow-section-title {
+    margin: 1.25rem 0 0.55rem;
+
+    color: var(--text-secondary) !important;
+
+    font-size: 0.75rem;
+
+    font-weight: 800;
+
+    letter-spacing: 0.09em;
+
+    text-transform: uppercase;
+}
+
+
+/* ==========================================================
+   DOCUMENT PILLS
+========================================================== */
+
+.knowflow-doc-pill {
+    display: block;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    margin: 0.4rem 0;
+
+    padding: 0.75rem 0.85rem;
+
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-sm);
+
+    background: var(--surface-soft);
+
+    color: var(--text) !important;
+
+    font-size: 0.87rem;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.knowflow-doc-pill:hover {
+    transform: translateY(-1px);
+
+    border-color: #A5B4FC;
+
+    box-shadow: var(--shadow-sm);
+}
+
+
+/* ==========================================================
+   STATS
+========================================================== */
+
+.knowflow-stats {
+    display: grid;
+
+    gap: 0.55rem;
+}
+
+.knowflow-stat {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0.72rem 0.85rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-sm);
+
+    background: var(--surface);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.knowflow-stat:hover {
+    transform: translateY(-1px);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.knowflow-stat-label {
+    color: var(--text-secondary) !important;
+
+    font-size: 0.88rem;
+}
+
+.knowflow-stat-value {
+    color: var(--text) !important;
+
+    font-weight: 800;
+}
+
+
+/* ==========================================================
+   EMPTY STATE
+========================================================== */
+
+.knowflow-empty-state {
+    max-width: 700px;
+
+    margin: 3rem auto;
+
+    padding: 2.8rem 2rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    background: var(--surface);
+
+    box-shadow: var(--shadow-md);
+
+    text-align: center;
+
+    animation: knowflowFadeUp 0.45s ease;
+}
+
+.knowflow-empty-title {
+    color: var(--text) !important;
+
+    font-size: 1.3rem;
+
+    font-weight: 800;
+}
+
+.knowflow-empty-body {
+    max-width: 560px;
+
+    margin: 0.55rem auto 0;
+
+    color: var(--text-secondary) !important;
+
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   CHAT
+========================================================== */
+
+[data-testid="stChatMessage"] {
+    margin: 0.7rem 0;
+
+    padding: 1rem 1.1rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--assistant-bg);
+
+    box-shadow: var(--shadow-sm);
+
+    animation: knowflowFadeUp 0.3s ease;
+}
+
+
+/* Assistant text */
+
+[data-testid="stChatMessage"] p,
+[data-testid="stChatMessage"] li,
+[data-testid="stChatMessage"] span,
+[data-testid="stChatMessage"] div {
+    color: var(--assistant-text);
+}
+
+
+/* User message */
+
+[data-testid="stChatMessage"]:has(
+    [data-testid="chatAvatarIcon-user"]
+) {
+    background: var(--user-bg);
+}
+
+
+/* Markdown */
+
+[data-testid="stChatMessage"] strong {
+    color: var(--text) !important;
+}
+
+[data-testid="stChatMessage"] code {
+    color: #4338CA !important;
+
+    background: #EEF2FF;
+
+    padding: 0.12rem 0.35rem;
+
+    border-radius: 5px;
+}
+
+
+/* ==========================================================
+   SOURCES
+========================================================== */
+
+[data-testid="stExpander"] {
+    margin-top: 0.6rem;
+
+    overflow: hidden;
+
+    border: 1px solid var(--border) !important;
+
+    border-radius: var(--radius-sm) !important;
+
+    background: var(--surface-soft) !important;
+}
+
+[data-testid="stExpander"] * {
+    color: var(--text) !important;
+}
+
+
+/* ==========================================================
+   CHAT INPUT — IMPORTANT
+========================================================== */
+
+[data-testid="stBottom"] {
+    background: var(--bg) !important;
+}
+
+[data-testid="stChatInput"] {
+    border: 1px solid var(--border-strong) !important;
+
+    border-radius: var(--radius-md) !important;
+
+    background: var(--input-bg) !important;
+
+    box-shadow: var(--shadow-md);
+}
+
+[data-testid="stChatInput"] > div {
+    background: var(--input-bg) !important;
+}
+
+[data-testid="stChatInput"] textarea {
+    background: var(--input-bg) !important;
+
+    color: var(--input-text) !important;
+
+    caret-color: var(--primary) !important;
+
+    font-size: 0.96rem !important;
+}
+
+[data-testid="stChatInput"] textarea::placeholder {
+    color: var(--input-placeholder) !important;
+
+    opacity: 1 !important;
+}
+
+[data-testid="stChatInput"] button {
+    color: var(--text) !important;
+}
+
+
+/* ==========================================================
+   BUTTONS
+========================================================== */
+
+.stButton > button {
+    min-height: 2.6rem;
+
+    border: 1px solid var(--border) !important;
+
+    border-radius: var(--radius-sm);
+
+    background: var(--surface) !important;
+
+    color: var(--text) !important;
+
+    font-weight: 650;
+
+    transition:
+        transform 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        background 0.18s ease;
+}
+
+.stButton > button:hover {
+    transform: translateY(-1px);
+
+    border-color: var(--primary) !important;
+
+    background: var(--primary-soft) !important;
+
+    color: var(--primary) !important;
+
+    box-shadow: var(--shadow-sm);
+}
+
+
+/* ==========================================================
+   FILE UPLOADER
+========================================================== */
+
+[data-testid="stFileUploaderDropzone"] {
+    border: 1px dashed var(--border-strong);
+
+    border-radius: var(--radius-md);
+
+    background: var(--surface-soft);
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    border-color: var(--primary);
+
+    background: var(--primary-soft);
+
+    transform: translateY(-1px);
+}
+
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+.knowflow-footer {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 0.45rem;
+
+    margin-top: 3rem;
+
+    padding: 1.4rem 0;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-secondary) !important;
+
+    font-size: 0.82rem;
+}
+
+.knowflow-footer span {
+    color: var(--text-secondary) !important;
+}
+
+
+/* ==========================================================
+   ANIMATIONS
+========================================================== */
+
+@keyframes knowflowFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes knowflowSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes knowflowPulse {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.65;
+        transform: scale(1.18);
+    }
+}
+
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width: 768px) {
+
+    div.block-container {
+        padding-top: 1.5rem !important;
+    }
+
+    .knowflow-header {
+        align-items: flex-start;
+    }
+
+    .knowflow-title {
+        font-size: 1.75rem;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .knowflow-header {
+        flex-direction: column;
+    }
+
+    .knowflow-status-pill {
+        align-self: flex-start;
+    }
+}
